@@ -21,3 +21,18 @@ using(var scope = container.BeginLifetimeScope())
 {
   var reader = container.Resolve<IConfigReader>();
 }
+
+通过反射生成的组件通常按类型进行注册：
+var builder = new ContainerBuilder();
+builder.RegisterType<ConsoleLogger>();
+builder.RegisterType(typeof(ConfigReader));
+对于多个构造器的注册方式需要指定使用那一个构造器：
+builder.RegisterType<XXX>()
+       .UsingConstructor(typeof(ILogger), typeof(IConfigReader));
+其中XXX类会有多个构造器。
+
+
+*实例组件*
+在某些情况下，您可能需要预先生成对象的实例并将其添加到容器以供注册的组件使用。 您可以使用RegisterInstance方法执行此操作：
+var output = new StringWriter();
+builder.RegisterInstance(output).As<TextWriter>();
